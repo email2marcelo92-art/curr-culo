@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Curricule</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE:html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcelo do Prado | Sushiman Sênior</title>
+    
+    <!-- Carregando Tailwind CSS CDN para estilização --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Biblioteca para gerar PDF a partir do HTML --><script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!-- Configuração da fonte Inter e paleta de cores customizada --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'accent-gold': '#D4AF37',
+                        'light-bg': '#F7F7F7',
+                        'card-bg': '#FFFFFF',
+                        'dark-text': '#1F2937',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Estilos customizados para a fonte e efeito de hover */
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .section-header {
+            border-left: 4px solid #D4AF37; 
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+        
+        /* Efeito de hover mais suave para os botões */
+        .btn-hover-effect {
+            transition: all 0.3s ease-in-out;
+        }
+        .btn-hover-effect:hover {
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); 
+            transform: translateY(-1px);
+        }
+        
+        /* Estilo para a timeline da Experiência Profissional */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #D4AF37;
+            border: 2px solid #FFFFFF; 
+            z-index: 10;
+        }
+
+        /* Classe auxiliar para a conversão em PDF, forçando o fundo branco */
+        .pdf-content {
+            background-color: #FFFFFF !important;
+            padding: 20px; 
+        }
+
+        /* --- ANIMAÇÃO DE ENTRADA (FADE-IN UP) --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-load {
+            opacity: 0; /* Começa invisível */
+            animation: fadeInUp 0.6s ease-out forwards; /* Aplica a animação */
+        }
+    </style>
+
+    <!-- Funções JavaScript para a Interatividade --><script>
+        
+        // Função para gerar e baixar o PDF
+        function generatePDF() {
+            const element = document.getElementById('curriculumContainer');
+            
+            // Adiciona uma classe temporária para garantir fundo branco e padding no PDF
+            element.classList.add('pdf-content');
+
+            // Exibe mensagem de feedback para o usuário aguardar
+            showFeedback("Preparando download do PDF...");
+
+            // Configurações do PDF (A4 e margens)
+            const opt = {
+                margin: 1,
+                filename: 'Curriculo_Marcelo_do_Prado.pdf', // Nome do arquivo PDF atualizado
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, logging: true, scrollY: 0 },
+                jsPDF: { unit: 'cm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Inicia a geração do PDF
+            html2pdf().set(opt).from(element).save().then(() => {
+                    // Remove a classe temporária após a geração
+                element.classList.remove('pdf-content');
+            }).catch(error => {
+                console.error("Erro ao gerar PDF:", error);
+                // Exibe uma mensagem de erro simples (usando o feedback visual)
+                showFeedback("Erro ao gerar PDF. Tente novamente.", true);
+                element.classList.remove('pdf-content');
+            });
+        }
+
+        // Função para mostrar feedback visual 
+        function showFeedback(message, isError = false) {
+            const feedback = document.getElementById('feedbackMessage');
+            feedback.textContent = message;
+            
+            if (isError) {
+                feedback.classList.remove('bg-green-600');
+                feedback.classList.add('bg-red-600');
+            } else {
+                feedback.classList.remove('bg-red-600');
+                feedback.classList.add('bg-green-600');
+            }
+
+            feedback.classList.remove('hidden', 'opacity-0');
+            feedback.classList.add('opacity-100');
+
+            setTimeout(() => {
+                feedback.classList.remove('opacity-100');
+                feedback.classList.add('opacity-0');
+                setTimeout(() => {
+                    feedback.classList.add('hidden');
+                }, 300); 
+            }, 3000);
+        }
+    </script>
+</head>
+<body class="bg-light-bg text-dark-text min-h-screen">
+
+    <!-- Container Principal do Currículo (Adicionado ID para o PDF) --><div id="curriculumContainer" class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- 1. Cabeçalho / Hero Section (COM ANIMAÇÃO - DELAY 200MS) --><header class="bg-card-bg pt-6 pb-4 px-4 md:pt-8 md:pb-6 md:px-6 rounded-xl shadow-2xl mb-8 border border-gray-200 animate-on-load" style="animation-delay: 200ms;">
+            <!-- Layout Lateral: Flex-row no desktop/tablet e empilhado (flex-col) no mobile --><div class="flex flex-col md:flex-row items-center md:items-start space-y-4 md:space-y-0 md:space-x-6">
+                
+                <!-- Foto de Perfil (Esquerda) --><div class="flex-shrink-0">
+                    <img 
+                        src="https://i.ibb.co/xSHXfY00/555555555.jpg" 
+                        alt="Foto de perfil de Marcelo do Prado"
+                        class="w-20 h-24 rounded-lg object-cover border border-gray-300"
+                        onerror="this.onerror=null;this.src='https://placehold.co/80x96/FFFFFF/D4AF37?text=MP';"
+                    >
+                </div>
+
+                <!-- Informações Pessoais e Título (Direita - Alinhamento à Esquerda no Desktop) --><div class="flex-grow text-center md:text-left">
+                    <h1 class="text-3xl sm:text-3xl font-extrabold text-accent-gold mb-1">Marcelo do Prado</h1>
+                    <!-- Linha atualizada: Sushiman Sênior • Gestão • Marketing --><h2 class="text-lg sm:text-xl font-light text-dark-text mb-3 leading-snug">Sushiman Sênior • Gestão • Marketing</h2>
+                    
+                    <!-- Contato (Alinhamento à Esquerda no Desktop) --><div class="text-sm text-gray-600 space-y-1">
+                        
+                        <!-- Endereço: Ícone de Pin (Versão Antiga/Original) --><p class="flex items-center justify-center md:justify-start">
+                            <svg class="w-4 h-4 mr-2 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            Joinville – SC
+                        </p>
+
+                        <!-- Telefone: Ícone de Telefone Tocando (URL) --><p class="flex items-center justify-center md:justify-start">
+                            <img src="https://i.ibb.co/DPqZbC0J/telefone-tocando.png" alt="Telefone Tocando" class="w-4 h-4 mr-2 flex-shrink-0" onerror="this.onerror=null;this.style.visibility='hidden';">
+                            (47) 99725-3582
+                        </p>
+                        
+                        <!-- E-mail: Ícone de Envelope (Versão Antiga/Original) --><p class="flex items-center justify-center md:justify-start">
+                            <svg class="w-4 h-4 mr-2 flex-shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg>
+                            email2marcelo92@gmail.com
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação (Centralizados, como na imagem) --><div class="mt-6 pt-4 border-t border-gray-300 flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-4">
+                
+                <!-- Botão de Download PDF (AGORA FUNCIONAL) --><button 
+                    onclick="generatePDF()" 
+                    class="btn-hover-effect bg-gray-200 text-dark-text font-medium py-2 px-6 rounded-lg shadow-md hover:bg-gray-300 transition duration-300 flex items-center justify-center border border-gray-300"
+                >
+                    <!-- Ícone de Download (Inline SVG) --><svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Baixar Currículo PDF
+                </button>
+
+                <!-- Botão WhatsApp (com o novo ícone via URL) --><a 
+                    href="https://wa.me/5547997253582" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="btn-hover-effect bg-accent-gold text-white font-bold py-2 px-6 rounded-lg shadow-lg hover:bg-yellow-400 transition duration-300 flex items-center justify-center"
+                >
+                    <!-- Ícone do WhatsApp (NOVA IMAGEM DA URL - Tamanho ajustado para w-6 h-6) --><img 
+                        src="https://i.ibb.co/KpNRfK5C/Pngtree-white-whatsapp-icon-png-vector-3562063.png" 
+                        alt="Ícone WhatsApp" 
+                        class="w-6 h-6 mr-2" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/24x24/D4AF37/FFFFFF?text=WA'"
+                    />
+                    Chamar no WhatsApp
+                </a>
+            </div>
+        </header>
+
+        <!-- Seções de Conteúdo --><main class="space-y-8">
+            
+            <!-- 2. Sobre Mim (COM ANIMAÇÃO - DELAY 400MS) --><section class="bg-card-bg p-6 rounded-xl shadow-lg border border-gray-200 animate-on-load" style="animation-delay: 400ms;">
+                <h3 class="text-2xl section-header text-dark-text uppercase tracking-wider mb-4">Sobre Mim</h3>
+                <!-- NOVO TEXTO DE APRESENTAÇÃO --><p class="text-gray-700 leading-relaxed text-lg">
+                    Profissional com mais de 11 anos na área de sushi, atuando em funções técnicas, liderança e gestão.
+                    Domínio operacional, visão estratégica e foco em qualidade.
+                    Cursando o último semestre de Processos Gerenciais e buscando oportunidades com plano de carreira e desenvolvimento.
+                </p>
+            </section>
+            
+            <!-- 3. Formação Acadêmica (COM ANIMAÇÃO - DELAY 600MS) --><section class="bg-card-bg p-6 rounded-xl shadow-lg border border-gray-200 animate-on-load" style="animation-delay: 600ms;">
+                <h3 class="text-2xl section-header text-dark-text uppercase tracking-wider mb-4">Formação Acadêmica</h3>
+                <p class="text-gray-700 font-medium text-lg">Tecnólogo em Processos Gerenciais – Último semestre</p>
+                <p class="text-gray-600">Centro Universitário Internacional – UNINTER</p>
+                <p class="text-sm text-gray-500 mt-1">Conclusão prevista: 2025</p>
+            </section>
+
+            <!-- 4. Experiência Profissional (COM ANIMAÇÃO - DELAY 800MS) --><section class="bg-card-bg p-6 rounded-xl shadow-lg border border-gray-200 animate-on-load" style="animation-delay: 800ms;">
+                <h3 class="text-2xl section-header text-dark-text uppercase tracking-wider mb-6">Experiência Profissional</h3>
+                
+                <div class="relative pl-5 md:pl-8 border-l border-gray-300 space-y-8">
+                    
+                    <!-- Item da Timeline --><div class="timeline-item relative">
+                        <div class="ml-4">
+                            <h4 class="text-xl font-semibold text-accent-gold">Chefe de Sushi</h4>
+                            <p class="text-dark-text font-medium">Pandawa Sushi – <span class="text-sm text-gray-500">Joinville/SC</span></p>
+                            <p class="text-sm text-gray-500 mt-1">2022 – 2025</p>
+                        </div>
+                    </div>
+
+                    <!-- Item da Timeline --><div class="timeline-item relative">
+                        <div class="ml-4">
+                            <h4 class="text-xl font-semibold text-accent-gold">Administrador / Chefe de Sushi</h4>
+                            <p class="text-dark-text font-medium">Kenko Sushi</p>
+                            <div class="text-sm text-gray-500 mt-1 space-y-1">
+                                <p>Administrador | 2023</p>
+                                <p>Chefe de Sushi | 2022</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item da Timeline --><div class="timeline-item relative">
+                        <div class="ml-4">
+                            <h4 class="text-xl font-semibold text-accent-gold">Sócio / Gestor Geral</h4>
+                            <p class="text-dark-text font-medium">Ozume Japanese Food</p>
+                            <p class="text-sm text-gray-500 mt-1">2021</p>
+                        </div>
+                    </div>
+
+                    <!-- Item da Timeline: Subgerente --><div class="timeline-item relative">
+                        <div class="ml-4">
+                            <h4 class="text-xl font-semibold text-accent-gold">Subgerente</h4>
+                            <p class="text-dark-text font-medium">Kodashi Sushi Bar</p>
+                            <div class="text-sm text-gray-500 mt-1 space-y-1">
+                                <p>Subgerente | 2019 – 2020</p>
+                                <p>Auxiliar de Sushiman | 2014</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Item da Timeline --><div class="timeline-item relative">
+                        <div class="ml-4">
+                            <h4 class="text-xl font-semibold text-accent-gold">Sócio / Sushiman</h4>
+                            <p class="text-dark-text font-medium">Takashi Sushi / Takashi Sushi Box</p>
+                            <div class="text-sm text-gray-500 mt-1 space-y-1">
+                                <p>Sócio (Takashi Sushi) | 2017 – 2018</p>
+                                <p>Sushiman (Takashi Sushi Box) | 2016 – 2017</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Item da Timeline --><div class="timeline-item relative">
+                        <div class="ml-4">
+                            <h4 class="text-xl font-semibold text-accent-gold">Sushiman</h4>
+                            <p class="text-dark-text font-medium">Sushiaki</p>
+                            <p class="text-sm text-gray-500 mt-1">2015</p>
+                        </div>
+                    </div>
+
+                    <!-- Item da Timeline: Experiência 2013 --><div class="timeline-item relative">
+                        <div class="ml-4">
+                            <h4 class="text-xl font-semibold text-accent-gold">Sushiman</h4>
+                            <p class="text-dark-text font-medium">Kodashi</p>
+                            <p class="text-sm text-gray-500 mt-1">2013</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 5. Cursos e Certificações (COM ANIMAÇÃO - DELAY 1000MS) --><section class="bg-card-bg p-6 rounded-xl shadow-lg border border-gray-200 animate-on-load" style="animation-delay: 1000ms;">
+                <h3 class="text-2xl section-header text-dark-text uppercase tracking-wider mb-4">Cursos e Certificações</h3>
+                <div class="space-y-4">
+                    
+                    <!-- Curso 1: Ferramentas Ágeis --><div>
+                        <p class="text-gray-700 font-medium text-lg">Ferramentas Ágeis de Gestão de Projetos</p>
+                        <p class="text-gray-600 mt-1">Fundação Getulio Vargas (FGV)</p>
+                    </div>
+
+                    <!-- Curso 2: Contabilidade --><div>
+                        <p class="text-gray-700 font-medium text-lg">CONTABILIDADE APLICADA</p>
+                        <p class="text-gray-600 mt-1">Centro Universitário Internacional – UNINTER</p>
+                    </div>
+
+                    <!-- Curso 3: Gestor de Tráfego --><div>
+                        <p class="text-gray-700 font-medium text-lg">Formação Gestor de Tráfego Pago e Mídia</p>
+                        <p class="text-gray-600 mt-1">Udemy</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 6 & 7. Habilidades Técnicas e Diferenciais (Layout em duas colunas no desktop) (COM ANIMAÇÃO - DELAY 1200MS) --><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-on-load" style="animation-delay: 1200ms;">
+                
+                <!-- 6. Habilidades Técnicas --><section class="bg-card-bg p-6 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-2xl section-header text-dark-text uppercase tracking-wider mb-4">Habilidades Técnicas</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        <!-- Ícone de Checkmark (Inline SVG) para a lista --><li class="flex items-start"><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Culinária japonesa (Nível Sênior)</li>
+                        <li class="flex items-start"><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Desenvolvimento de cardápio e ficha técnica</li>
+                        <li class="flex items-start"><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Treinamento e Mentoria de equipes</li>
+                        <li class="flex items-start"><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Gestão operacional de restaurantes</li>
+                        <li class="flex items-start"><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Controle de estoque e fornecedores</li>
+                        <li class="flex items-start"><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Análise de custos e CMV (Custo de Mercadoria Vendida)</li>
+                        <li class="flex items-start"><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Photoshop (Nível Avançado)</li>
+                        <li class="flex items-start"><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Tráfego pago (Nível Médio)</li>
+                        <li class="flex items-start"><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>Excel (Nível Básico)</li>
+                    </ul>
+                </section>
+
+                <!-- 7. Diferenciais --><section class="bg-card-bg p-6 rounded-xl shadow-lg border border-gray-200">
+                    <h3 class="text-2xl section-header text-dark-text uppercase tracking-wider mb-4">Diferenciais</h3>
+                    <ul class="space-y-2 text-gray-700">
+                        
+                        <!-- Ícone 1: Estrela (Destaque) --><li class="flex items-start">
+                            <!-- SVG da Estrela Preenchida --><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            Mais de 11 anos de experiência consolidada
+                        </li>
+                        
+                        <!-- Ícone 2: Estrela (Destaque) --><li class="flex items-start">
+                            <!-- SVG da Estrela Preenchida --><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            Experiência real como sócio e administrador
+                        </li>
+                        
+                        <!-- Ícone 3: Estrela (Destaque) --><li class="flex items-start">
+                            <!-- SVG da Estrela Preenchida --><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            Visão completa: Cozinha + Operação + Administração
+                        </li>
+                        
+                        <!-- Ícone 4: Estrela (Destaque) --><li class="flex items-start">
+                            <!-- SVG da Estrela Preenchida --><svg class="w-4 h-4 mt-1 mr-2 flex-shrink-0 text-accent-gold" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                            Capacidade de formar equipes desde o zero
+                        </li>
+                    </ul>
+                </section>
+            </div>
+        </main>
+        
+        <!-- Mensagem de Feedback (Flutuante e Escondida) --><div id="feedbackMessage" class="hidden fixed bottom-5 right-5 bg-green-600 text-white px-4 py-3 rounded-lg shadow-xl opacity-0 transition-opacity duration-300">
+            Mensagem de feedback aqui.
+        </div>
+    </div>
+</body>
+</html>
+    
+  </body>
+  
+</html>
